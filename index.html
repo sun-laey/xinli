@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>关系模式探索 - 依恋类型与压力应激模式测试</title>
+<meta name="description" content="通过 40 道题，了解你的依恋风格（安全型/焦虑型/回避型/恐惧型）和压力应激模式（战/逃/僵/讨好），生成 16 种人格画像之一，并提供详细解读和成长指南。">
+<meta name="theme-color" content="#e8eef4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --morandi-bg:#e8eef4;--morandi-blue:#8fa3b8;--morandi-green:#9bab8a;--morandi-gray:#7d8a94;
+  --glass:rgba(255,255,255,.75);--glass-border:rgba(255,255,255,.5);
+  --fg:#3d4f5c;--card:rgba(255,255,255,.7);--primary:#4a5f73;--primary-fg:#fff;
+  --secondary:rgba(143,163,184,.25);--muted:#6b7c89;
+  --accent:#6B8CFF;--accent-end:#A8C0FF;--accent-cta-start:#ff9a7a;--accent-cta-end:#fecf8a;
+  --border:rgba(141,155,170,.35);--radius:20px;--btn-radius:30px;
+  --shadow:0 8px 32px rgba(77,95,115,.08);--shadow-sm:0 2px 16px rgba(77,95,115,.06);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans SC',Poppins,-apple-system,BlinkMacSystemFont,sans-serif;
+  background:linear-gradient(165deg, #e8eef4 0%, #dde5ec 50%, #e2e9f0 100%);
+  color:var(--fg);line-height:1.6;min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+body.intro-active{background:linear-gradient(160deg, #a5b4fc 0%, #c4b5fd 35%, #ddd6fe 100%);background-attachment:fixed}
+.container{max-width:640px;margin:0 auto;padding:20px 16px}
+
+.page{display:none;animation:fadeIn .5s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* Intro - 开始页（渐变 #667eea → #764ba2） */
+body.intro-active .intro-page{color:rgba(255,255,255,.95)}
+.intro-page .intro-top-tag{
+  text-align:center;font-size:12px;color:rgba(255,255,255,.85);letter-spacing:.5px;
+  margin-bottom:20px;
+}
+.intro-page .intro-header{text-align:center;padding:40px 0 28px}
+.intro-page .intro-header h1{
+  font-family:Poppins,'Noto Sans SC',sans-serif;font-size:28px;font-weight:700;
+  color:#fff;margin-bottom:12px;letter-spacing:-.3px;line-height:1.3;
+  text-shadow:0 1px 4px rgba(0,0,0,.15);
+}
+.intro-page .intro-header .intro-sub{
+  font-size:14px;color:rgba(255,255,255,.9);line-height:1.65;max-width:520px;margin:0 auto 32px;
+}
+.intro-page .intro-type-cards{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:36px;
+}
+.intro-page .intro-type-card{
+  background:rgba(255,255,255,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:18px 16px;
+  text-align:center;font-size:14px;font-weight:600;color:#fff;
+  transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
+  box-shadow:0 4px 20px rgba(0,0,0,.08);
+}
+.intro-page .intro-type-card:hover{
+  transform:translateY(-4px);background:rgba(255,255,255,.28);
+  box-shadow:0 8px 28px rgba(0,0,0,.12);
+}
+.intro-page .intro-type-card .intro-type-emoji{font-size:22px;display:block;margin-bottom:6px}
+.intro-page .intro-type-card:nth-child(1){animation:slideUp .4s ease backwards}
+.intro-page .intro-type-card:nth-child(2){animation:slideUp .4s ease .05s backwards}
+.intro-page .intro-type-card:nth-child(3){animation:slideUp .4s ease .1s backwards}
+.intro-page .intro-type-card:nth-child(4){animation:slideUp .4s ease .15s backwards}
+.intro-page .intro-cta-wrap{margin-bottom:12px}
+.intro-page .btn-cta-intro{
+  display:block;width:100%;background:#fff;color:#764ba2;padding:20px 32px;
+  font-size:18px;font-weight:700;border:none;border-radius:60px;cursor:pointer;
+  box-shadow:0 8px 32px rgba(0,0,0,.2);transition:transform .2s ease,box-shadow .2s ease;
+  font-family:inherit;
+}
+.intro-page .btn-cta-intro:hover{transform:scale(1.02);box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.intro-page .btn-cta-intro:active{transform:scale(.98)}
+.intro-page .cta-hint{color:rgba(255,255,255,.85);font-size:13px;margin-top:10px}
+.intro-page .intro-trust{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:16px 24px;
+  margin-top:28px;font-size:13px;color:rgba(255,255,255,.9);
+}
+.intro-page .intro-trust span{display:inline-flex;align-items:center;gap:6px}
+.intro-page .intro-trust .intro-trust-check{font-size:14px}
+.intro-page .intro-detail-toggle{
+  background:none;border:none;color:rgba(255,255,255,.75);font-size:12px;cursor:pointer;
+  padding:12px 0;margin-top:16px;text-decoration:underline;text-underline-offset:3px;
+}
+.intro-page .intro-detail-content{
+  font-size:12px;color:rgba(255,255,255,.85);line-height:1.7;padding:12px 0 0;margin-top:12px;
+  display:block;
+}
+.intro-page .intro-disclaimer{color:rgba(255,255,255,.7);margin-top:20px}
+
+@media(max-width:480px){
+  .intro-page .intro-type-cards{grid-template-columns:1fr 1fr;gap:12px}
+  .intro-page .intro-trust{flex-direction:column;align-items:center;gap:10px}
+}
+@media(min-width:768px){
+  .intro-page .intro-header h1{font-size:34px}
+  .intro-page .intro-header .intro-sub{font-size:15px}
+}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;border:none;cursor:pointer;
+  font-family:inherit;font-weight:600;border-radius:var(--btn-radius);
+  transition:transform .25s ease,box-shadow .25s ease,filter .2s ease;
+  -webkit-tap-highlight-color:transparent;min-height:44px;min-width:44px;
+}
+.btn-primary{
+  background:linear-gradient(135deg, var(--accent) 0%, var(--accent-end) 100%);
+  color:var(--primary-fg);padding:16px 40px;font-size:16px;width:100%;
+  box-shadow:0 4px 20px rgba(107,140,255,.3);
+}
+.btn-primary:hover{transform:scale(1.02);box-shadow:0 6px 24px rgba(107,140,255,.4)}
+.btn-primary:active{transform:scale(.99)}
+.btn-cta{
+  padding:18px 44px;font-size:17px;width:100%;
+  transition:transform .25s ease,box-shadow .25s ease,filter .2s ease;
+}
+.btn-cta:hover{transform:scale(1.02)}
+.btn-cta:active{transform:scale(.99)}
+.btn-secondary{background:var(--secondary);color:var(--primary);padding:12px 24px;font-size:14px}
+.btn-secondary:hover{transform:scale(1.02)}
+.btn-outline{
+  background:transparent;color:var(--primary);border:1.5px solid var(--border);
+  padding:12px 24px;font-size:14px;
+}
+.btn-outline:hover{border-color:var(--accent);background:rgba(107,140,255,.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none !important}
+
+.cta-hint{text-align:center;font-size:12px;color:var(--muted);margin-top:10px}
+.social-proof{text-align:center;font-size:13px;color:var(--muted);margin-top:8px}
+.intro-disclaimer{text-align:center;font-size:11px;color:var(--morandi-gray);margin-top:24px;line-height:1.6;padding:0 8px}
+
+/* Test Page - 简洁题目卡，无多余信息 */
+#testPage .test-header{display:flex;align-items:center;justify-content:space-between;padding:14px 0 12px}
+#testPage .test-progress-text{font-size:13px;color:var(--primary);font-weight:600}
+#testPage .progress-bar{
+  width:100%;height:10px;background:rgba(143,163,184,.3);border-radius:5px;
+  overflow:hidden;margin-bottom:28px;box-shadow:inset 0 1px 2px rgba(0,0,0,.06);
+}
+#testPage .progress-fill{
+  height:100%;background:linear-gradient(90deg, var(--accent), var(--accent-end));
+  border-radius:5px;transition:width .4s cubic-bezier(.4,0,.2,1);
+}
+#testPage .question-card{
+  background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-radius:var(--radius);padding:28px 24px;margin-bottom:24px;
+  border:1px solid var(--glass-border);box-shadow:var(--shadow-sm);
+}
+#testPage .question-section{animation:slideUp .4s ease}
+#testPage .question-label{font-size:12px;font-weight:600;color:var(--morandi-blue);margin-bottom:8px;letter-spacing:.5px}
+#testPage .question-text{font-size:18px;font-weight:600;color:var(--fg);line-height:1.6;margin-bottom:28px;min-height:54px}
+
+#testPage .rating-group{display:flex;flex-direction:column;gap:14px;margin-bottom:24px}
+#testPage .rating-option{
+  display:flex;align-items:center;gap:16px;
+  background:var(--glass);backdrop-filter:blur(10px);
+  border:1.5px solid var(--border);border-radius:var(--radius);
+  padding:18px 22px;cursor:pointer;
+  transition:border-color .2s ease,background .2s ease,box-shadow .2s ease;
+  -webkit-tap-highlight-color:transparent;min-height:56px;
+  will-change:auto;
+}
+#testPage .rating-option:hover{border-color:var(--accent);background:rgba(107,140,255,.06)}
+#testPage .rating-option.selected{border-color:var(--accent);background:rgba(107,140,255,.1);box-shadow:0 0 0 3px rgba(107,140,255,.12)}
+#testPage .rating-option:active{opacity:.92}
+#testPage .rating-dot{
+  width:22px;height:22px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;transition:border-color .2s ease,background .2s ease;
+}
+#testPage .rating-option.selected .rating-dot{border-color:var(--accent);background:var(--accent)}
+#testPage .rating-option.selected .rating-dot::after{content:'';width:8px;height:8px;border-radius:50%;background:#fff}
+#testPage .rating-label{font-size:15px;color:var(--fg);font-weight:500}
+#testPage .rating-option.selected .rating-label{color:var(--primary)}
+
+#testPage .nav-buttons{display:flex;gap:12px;padding-bottom:32px}
+#testPage .nav-buttons .btn{flex:1;min-height:48px}
+
+/* Result Page - 简洁专业 */
+.result-hero{text-align:center;padding:32px 0 20px;animation:fadeIn .5s ease}
+.result-badge{display:inline-flex;align-items:center;gap:6px;background:var(--secondary);color:var(--primary);padding:6px 16px;border-radius:16px;font-size:15px;font-weight:600;margin-bottom:10px}
+.result-title{font-size:24px;font-weight:700;color:var(--primary);margin-bottom:4px;letter-spacing:-.5px}
+.result-subtitle{font-size:14px;color:var(--muted)}
+.result-type-badges{display:flex;justify-content:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.type-badge{padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600}
+.type-badge.attachment{background:rgba(74,95,115,.12);color:var(--primary)}
+.type-badge.stress{background:rgba(107,140,255,.15);color:var(--accent)}
+
+/* 结果页 - 模块一：依恋坐标图 */
+.result-chart-module{
+  background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--glass-border);
+  border-radius:var(--radius);padding:20px;margin-bottom:20px;box-shadow:var(--shadow-sm);
+  animation:slideUp .45s ease backwards;
+}
+.result-chart-module h4{font-size:13px;color:var(--muted);margin-bottom:4px;text-align:center;font-weight:600}
+.result-chart-module .result-chart-scale{font-size:11px;color:var(--muted);text-align:center;margin-bottom:12px}
+.result-coord-wrap{position:relative;width:100%;max-width:300px;margin:0 auto}
+.result-coord-wrap svg{width:100%;height:auto;display:block;margin-bottom:10px}
+.result-coord-wrap .coord-dot{fill:var(--accent);stroke:#fff;stroke-width:2.5;transition:transform .3s ease}
+.result-coord-scores{margin-top:14px;text-align:center;font-size:12px;color:var(--muted);line-height:1.5}
+
+/* 结果页 - 模块二：应激蜘蛛图 */
+.result-radar-wrap{position:relative;width:100%;max-width:260px;margin:0 auto}
+.result-radar-wrap svg{width:100%;height:auto;display:block}
+.result-radar-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 20px;margin-top:12px;font-size:12px;color:var(--muted)}
+.result-radar-legend span{display:inline-flex;align-items:center;gap:4px}
+.result-radar-legend i{width:8px;height:8px;border-radius:50%}
+
+.result-section{
+  background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--glass-border);
+  border-radius:var(--radius);padding:22px;margin-bottom:16px;box-shadow:var(--shadow-sm);
+  animation:slideUp .4s ease backwards;
+}
+.result-section h3{font-size:15px;font-weight:700;margin-bottom:10px;color:var(--primary)}
+.result-section h3.result-heading{font-size:18px;font-weight:700;margin-bottom:12px;color:#333;letter-spacing:-.3px}
+.result-section p{font-size:14px;line-height:1.75;color:var(--muted);white-space:pre-line}
+.result-section.portrait-section p{font-size:14px;line-height:1.7;color:var(--fg)}
+.growth-list{list-style:none;padding:0}
+.growth-list li{position:relative;padding:10px 0 10px 24px;font-size:14px;line-height:1.7;color:var(--muted);border-bottom:1px solid var(--secondary)}
+.growth-list li:last-child{border-bottom:none}
+.growth-list li::before{content:'';position:absolute;left:0;top:16px;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.7}
+
+.disclaimer{background:var(--secondary);border-radius:var(--radius);padding:16px;margin:20px 0;font-size:11px;line-height:1.65;color:var(--muted);border:1px solid var(--border)}
+.disclaimer strong{color:var(--fg);font-weight:600}
+.disclaimer-hotline{font-size:10px;color:var(--morandi-gray);}
+.result-page-disclaimer{margin-top:24px;margin-bottom:0}
+
+.restart-area{text-align:center;padding:16px 0 24px;display:flex;flex-direction:column;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+.restart-area .btn{min-width:130px}
+
+.loading-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--morandi-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100;transition:opacity .5s ease}
+.loading-overlay.fade-out{opacity:0;pointer-events:none}
+.loading-spinner{width:48px;height:48px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite;margin-bottom:20px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:15px;color:var(--muted);font-weight:500}
+.loading-dots::after{content:'';animation:dots 1.5s steps(4) infinite}
+@keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+
+.scroll-top{position:fixed;bottom:24px;right:24px;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg, var(--accent), var(--accent-end));color:#fff;border:none;cursor:pointer;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:all .3s ease;z-index:50;display:flex;align-items:center;justify-content:center}
+.scroll-top.visible{opacity:1;transform:translateY(0)}
+.scroll-top svg{width:24px;height:24px}
+
+.password-modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(232,238,244,.92);z-index:200;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px)}
+.password-modal.hidden{display:none}
+.password-card{background:var(--glass);backdrop-filter:blur(12px);padding:32px;border-radius:var(--radius);border:1px solid var(--glass-border);width:90%;max-width:320px;box-shadow:var(--shadow);text-align:center}
+.password-card h3{color:var(--primary);margin-bottom:16px;font-size:18px}
+.password-input{width:100%;padding:14px;border:1.5px solid var(--border);border-radius:12px;font-size:16px;margin-bottom:12px;text-align:center;outline:none;transition:border-color .2s}
+.password-input:focus{border-color:var(--accent)}
+.password-error{color:#c75c5c;font-size:13px;margin-bottom:12px;display:none}
+.password-btn{width:100%}
+
+.site-footer{padding:32px 16px 24px;text-align:center;font-size:11px;color:var(--morandi-gray);line-height:1.7;border-top:1px solid var(--border);margin-top:16px}
+
+@media(min-width:768px){
+  .container{padding:24px}
+  .intro-page .intro-header{padding:72px 0 44px}
+  .intro-page .intro-header h1{font-size:38px}
+  .question-text{font-size:20px}
+  .result-title{font-size:30px}
+  .result-section h3.result-heading{font-size:20px;font-weight:700}
+}
+</style>
+</head>
+<body>
+
+<!-- Password Modal -->
+<div class="password-modal" id="passwordModal">
+  <div class="password-card">
+    <h3>访问验证</h3>
+    <input type="password" class="password-input" id="passwordInput" placeholder="请输入访问密码" maxlength="10" autocomplete="off">
+    <div class="password-error" id="passwordError">密码错误，请重试</div>
+    <button class="btn btn-primary password-btn" onclick="checkPassword()">进入</button>
+  </div>
+</div>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">正在准备测试<span class="loading-dots"></span></div>
+</div>
+
+<!-- Scroll Top Button -->
+<button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></button>
+
+<div class="container">
+
+  <!-- ========== INTRO PAGE ========== -->
+  <div class="page active intro-page" id="introPage">
+    <p class="intro-top-tag">基于依恋理论 · 40年心理学研究</p>
+    <div class="intro-header">
+      <h1>你的亲密关系模式是什么？</h1>
+      <p class="intro-sub">4种依恋类型 × 4种应激反应 = 16型人格画像<br>40道科学问题，深度剖析你在爱里的本能模式</p>
+    </div>
+
+    <div class="intro-type-cards">
+      <span class="intro-type-card"><span class="intro-type-emoji">🏠</span>安全型 · 稳定 信任</span>
+      <span class="intro-type-card"><span class="intro-type-emoji">🌊</span>焦虑型 · 渴望 担忧</span>
+      <span class="intro-type-card"><span class="intro-type-emoji">🏔️</span>回避型 · 独立 疏离</span>
+      <span class="intro-type-card"><span class="intro-type-emoji">🦔</span>恐惧型 · 矛盾 挣扎</span>
+    </div>
+
+    <div class="intro-cta-wrap">
+      <button type="button" class="btn-cta-intro" onclick="startTest()">立即免费测试</button>
+      <p class="cta-hint">仅需2-5分钟 · 匿名</p>
+    </div>
+
+    <div class="intro-trust">
+      <span><span class="intro-trust-check">✓</span> 40道科学问题</span>
+      <span><span class="intro-trust-check">✓</span> 6项深度报告</span>
+      <span><span class="intro-trust-check">✓</span> 已有2.3w+人完成</span>
+    </div>
+
+    <div class="intro-detail-content" style="text-align:center">
+      本测试基于依恋理论与压力应激模型所设计，共 40 题，约请根据第一直觉作答，无对错之分，结果仅供自我探索参考。
+    </div>
+
+    <p class="intro-disclaimer">本测试仅供娱乐和自我探索，不构成专业建议。</p>
+  </div>
+
+  <!-- ========== TEST PAGE ========== -->
+  <div class="page" id="testPage">
+    <div class="test-header">
+      <button class="btn btn-outline" onclick="goHome()" style="padding:10px 16px;font-size:13px">返回首页</button>
+      <span class="test-progress-text" id="progressText">第 1 题 / 共 40 题 (2.5%)</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width:2.5%"></div>
+    </div>
+
+    <div class="question-card">
+      <div id="questionArea">
+        <div class="question-section">
+          <div class="question-label" id="questionLabel">依恋维度</div>
+          <div class="question-text" id="questionText"></div>
+        </div>
+        <div class="rating-group" id="ratingGroup"></div>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn btn-outline" id="prevBtn" onclick="prevQuestion()" disabled>上一题</button>
+      <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" style="flex:2" disabled>下一题</button>
+    </div>
+  </div>
+
+  <!-- ========== RESULT PAGE ========== -->
+  <div class="page" id="resultPage">s
+    <div id="resultContent"></div>
+  </div>
+</div>
+
+<footer class="site-footer" id="siteFooter" style="display:none" aria-hidden="true">
+  本网站提供的所有测试和内容仅供一般性娱乐和自我探索之用，不构成专业建议。测试结果不应被视为心理诊断或医疗建议。使用本网站即表示您同意我们的条款。
+</footer>
+
+<script>
+// ===== 密码配置（可在此替换） =====
+const validPasswords = ['2026'];
+
+// ===== 点击音效（Web Audio API，523Hz，0.1s） =====
+function playSelectSound() {
+  try {
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.frequency.value = 523;
+    osc.type = 'sine';
+    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+    osc.start(audioCtx.currentTime);
+    osc.stop(audioCtx.currentTime + 0.1);
+  } catch (e) {}
+}
+
+// ===== DATA =====
+const questions = [
+  "我有时会突然想到「如果他/她离开，我会怎么办？」",
+  "当伴侣试图建立深度亲密连接时，我偶尔会感到不自在。",
+  "我渴望被完全接纳，但同时也担心可能会遭到拒绝。",
+  "当关系变得过于紧密时，我会产生想要暂时独处的念头。",
+  "我偶尔会担心这段关系是否会突然结束。",
+  "我倾向于保留内心深处的想法，不习惯完全向伴侣敞开心扉。",
+  "我比较需要伴侣通过言语或行动来确认他的重视。",
+  "当伴侣想要深入探讨情感话题时，我有时会想转移注意力。",
+  "关系结束会带来很大的情绪波动，让我难以平静。",
+  "我习惯独立处理问题，不太习惯依赖伴侣，也不喜欢被过度依赖。",
+  "当伴侣和异性聊天时，我会不自觉地多想。",
+  "我的情绪状态容易受伴侣态度变化的影响。",
+  "当伴侣向我表达强烈情感时，我有时会感到不知所措。",
+  "我既向往亲密关系，又担心在其中受到伤害，这种矛盾感常伴随我。",
+  "在关系中，我常体验到一种既想靠近又想保持距离的拉扯感。",
+  "当伴侣说「我需要你」时，我反而会想躲开。",
+  "当伴侣忘记重要日子时，我会反复回想这件事，直到自己感到不安。",
+  "我很少主动提起过去的关系经历，因为担心被评判。",
+  "在关系中，我常觉得伴侣不够重视我，即使他/她做了很多事。",
+  "当伴侣要求更多陪伴时，我会感到喘不过气。",
+  "面对冲突时，我有时会本能地采取强硬态度，以显示我不退缩。",
+  "发生争执时，我的第一反应往往是想要立刻离开当下的环境。",
+  "在压力过大时，我有时会感到思维停滞，难以做出反应。",
+  "为了平息事态，即使我认为自己没有错，也可能会选择先道歉。",
+  "当我感到被冒犯时，愤怒的情绪可能会迅速涌现。",
+  "一旦察觉到争吵的苗头，我可能会产生切断联系或逃避的想法。",
+  "面对批评时，我有时会感到紧张得说不出话来。",
+  "我非常在意对方的情绪，有时宁愿委屈自己也要避免让对方不高兴。",
+  "出于自我保护的本能，我有时会在对方行动前先表现出攻击性。",
+  "在关系中，我潜意识里总会为自己留好「退路」，以备不时之需。",
+  "争吵结束后，我通常需要较长的时间来平复心情，期间可能感到精力耗尽。",
+  "为了维持关系不破裂，我有时愿意降低自己的底线。",
+  "我的愤怒情绪有时来得很快，像是一种自动化的反应。",
+  "过度的亲密感有时会让我产生「被束缚」的感觉，想要逃离。",
+  "在高压状态下，我倾向于选择沉默，因为我觉得沟通可能无效。",
+  "我擅长观察他人的情绪变化，并调整自己的行为以迎合对方的期待。",
+  "争吵后，我常反复想「我是不是太敏感了？」",
+  "当我感到压力时，我会用吃东西或刷手机来暂时逃避。",
+  "伴侣一提到「我们」这个词，我就会感到紧张。",
+  "我会刻意避免和伴侣一起参加社交活动，因为担心被评价。",
+];
+
+const ratingLabels = {1:"非常不同意",2:"比较不同意",3:"中立",4:"比较同意",5:"非常同意"};
+
+const profiles = {
+  "安全型 - 战模式":{
+    name:"建设者",
+    attachmentDesc:"安全型依恋：安全型依恋的核心特征是低焦虑+低回避。你在亲密关系中能够自然地信任他人，也敢于依赖；你不怕独处，也不担心被抛弃。你拥有一个内在的安全基地——这通常源于早年稳定的养育环境，让你相信自己是值得被爱的，他人是可信赖的。",
+    stressDesc:"战模式：战模式是面对威胁时的一种主动反击的本能反应。健康的战模式表现为坚定地表达自己、设立边界、直面问题。你不会压抑愤怒，也不会攻击他人，而是用愤怒作为信号，推动问题解决。",
+    portrait:"你像一座坚固的灯塔，在风暴中依然发光。你是关系中敢于直面问题的「建设者」。你的「战」不是攻击，而是坚定的表达与健康的边界。你有一根看不见的脊柱，支撑你在冲突中不弯腰，也不折断。",
+    cause:"你成长于一个相对稳定的环境，你的情绪和需求通常能得到恰当的回应。当你生气时，大人没有惩罚你，而是问你「为什么生气」。于是你学会了：愤怒不可怕，它是信号，是解决问题的开始。你的家庭让你相信，冲突之后，爱还在。",
+    typical:"当关系中出现问题时，你不会感到慌乱或恐惧。你内心会自然地想：「我们需要谈谈，把问题说清楚。」你的愤怒是有分寸的，它让你能够清晰地表达自己的立场，同时不会让对方感到被攻击。你知道冲突是关系的一部分，而不是关系的终点。",
+    summary:"你勇敢、直接，是人群中的定海神针。你有健康的边界，敢于直面冲突，但偶尔会把「解决问题」看得比「倾听情绪」更重要。你的直接有时会让敏感的人觉得有压力，但你的坦荡也让身边的人感到安心。",
+    growth:["区分「问题解决」和「情绪陪伴」：下次对方找你倾诉，先问自己：「ta是需要建议，还是需要倾听？」如果不确定，可以直接问：「你需要我帮你分析，还是只需要我听着？」","放慢战斗节奏：冲突发生时，给自己5秒钟深呼吸，确保你的「战」是基于当下，而不是习惯性反应。","练习温和的表达：尝试把「你这样不对」换成「我理解你的角度，我也有我的感受，我们聊聊？」"]
+  },
+  "安全型 - 逃模式":{
+    name:"平衡者",
+    attachmentDesc:"安全型依恋：安全型依恋的核心特征是低焦虑+低回避。你在亲密关系中能够自然地信任他人，也敢于依赖；你不怕独处，也不担心被抛弃。你拥有一个内在的安全基地——这通常源于早年稳定的养育环境，让你相信自己是值得被爱的，他人是可信赖的。",
+    stressDesc:"逃模式：逃模式是面对威胁时的一种暂时撤退的本能反应。健康的逃模式表现为在情绪过载时主动离开现场，给自己时间冷静，之后再回来沟通。这是一种情绪调节策略，而非逃避问题。",
+    portrait:"你像一只懂得收放的风筝，飞得再远，线还在手里。你是关系中的「平衡者」，懂得「战略性撤退」的艺术。你的逃离不是逃跑，是深呼吸，是给自己和对方留白。",
+    cause:"你的成长经历让你明白，情绪激动时做出的决定往往并不明智。你可能见过父母争吵后，各自回房间冷静，然后出来和好。于是你学会了：暂时离开不是抛弃，而是为了更好的回归。",
+    typical:"当冲突发生时，你内心会有一个清晰的声音：「我需要先冷静一下，等情绪平复后再继续。」你知道，情绪巅峰时说的话往往会伤人，所以你会暂时离开，给自己空间。但你知道自己一定会回来。",
+    summary:"你有良好的情绪调节能力，懂得保护自己，也保护关系不被情绪冲毁。但有时对方可能误会你的「暂时离开」是冷漠，你需要更明确地表达「我会回来」。你的冷静是关系中宝贵的稳定力量，但也要注意不让冷静变成回避。",
+    growth:["明确离开的承诺：离开前一定要说：「我需要冷静一下，XX分钟后回来。」让对方知道你不是消失，而是调整。","回归后主动破冰：回来时可以带杯茶或轻轻碰一下对方，用行动说：「我回来了，我们继续。」","觉察是否在逃避：偶尔问自己：我这次离开，是真的需要冷静，还是不想面对？"]
+  },
+  "安全型 - 僵模式":{
+    name:"稳定者",
+    attachmentDesc:"安全型依恋：安全型依恋的核心特征是低焦虑+低回避。你在亲密关系中能够自然地信任他人，也敢于依赖；你不怕独处，也不担心被抛弃。你拥有一个内在的安全基地——这通常源于早年稳定的养育环境，让你相信自己是值得被爱的，他人是可信赖的。",
+    stressDesc:"僵模式：僵模式是面对威胁时的一种暂时停顿的本能反应。健康的僵模式表现为在风暴中保持沉静、等待最佳时机。这是一种内在的稳定力量，让你能够承受情绪冲击而不被击垮。",
+    portrait:"你像一棵老橡树，四季更替，你都在那里。你是关系中的「稳定者」，面对风暴，你不会慌乱，而是以一种沉静的姿态等待风暴过去。你的「僵」是一种深沉的稳定——你知道有些时刻需要的是忍耐和等待。",
+    cause:"你从小就被教导：不是所有问题都要立刻解决，有些时刻需要的是耐心。你的家庭可能不太鼓励激烈的情绪表达，但你学会了在风暴中保持内心的稳定。你的「僵」不是呆住，而是一种有意识的沉着。",
+    typical:"当他人情绪激动时，你内心并不慌张。你会想：「我可以先听，先陪着，不一定要立刻说什么。」你的沉默不是冷漠，而是一种深沉的陪伴。你知道，有时候陪伴本身就是最好的回应。",
+    summary:"你是朋友和同事的「定心丸」，有强大的情绪耐受力。但有时对方可能误会你的沉默是冷漠，你需要练习表达你的感受，让别人知道你的沉默是陪伴，不是无感。你的存在本身就能安抚别人，这是你独特的力量。",
+    growth:["给沉默配上一句话：当你安静陪伴时，可以说一句：「我不知道说什么，但我在这里陪你。」这句话能让对方感受到你的温度。","定期主动表达：每周试着对重要的人说一次你的感受，哪怕只是「今天和你在一起我很开心」。","区分「耐心等待」和「被动拖延」：如果问题需要解决，提醒自己主动开口，而不是等风暴自己过去。"]
+  },
+  "安全型 - 讨好模式":{
+    name:"协作者",
+    attachmentDesc:"安全型依恋：安全型依恋的核心特征是低焦虑+低回避。你在亲密关系中能够自然地信任他人，也敢于依赖；你不怕独处，也不担心被抛弃。你拥有一个内在的安全基地——这通常源于早年稳定的养育环境，让你相信自己是值得被爱的，他人是可信赖的。",
+    stressDesc:"讨好模式：讨好模式是面对威胁时的一种通过迎合来建立连接的本能反应。健康的讨好表现为真诚的善意、共情与调和能力。你能让他人感到舒适，同时不失自我。",
+    portrait:"你像春风，不猛烈，但能融化冰雪。你是关系中温暖的「协作者」，善于调和气氛。你的「讨好」不是牺牲自我，而是发自内心的善意——你希望每个人都舒服，希望关系和谐。",
+    cause:"你成长在一个注重和谐的环境里，你发现让大家都开心能带来安宁。你的家庭可能重视彼此照顾，你从小就知道：给予让人快乐。你的给予不是交换，是自然流露。",
+    typical:"当气氛紧张时，你内心会自然地想：「我能做点什么让大家舒服一点？」你总能找到让各方都接受的第三条路。你的善意是自发的，你给予时并不觉得委屈，而是感到满足。",
+    summary:"你有高情商和共情力，是关系的润滑剂，让周围的人感到被看见、被照顾。但偶尔会过度承担情绪劳动，忘了照顾自己。有时为了避免冲突，会压抑自己的不同意见。你的善意是礼物，但也要记得留一份给自己。",
+    growth:["每天问自己一次：「今天我想要什么？」哪怕只是「今天想喝奶茶」，然后去实现它。","练习温和的拒绝：当不想做某事时，试着说：「今天我不太方便，下次好么？」然后观察，天并不会塌。","区分「照顾别人」和「替别人负责」：你可以照顾别人的感受，但不必为别人的情绪负责。"]
+  },
+  "焦虑型 - 战模式":{
+    name:"索爱者",
+    attachmentDesc:"焦虑型依恋：焦虑型依恋的核心特征是高焦虑+低回避。你极度渴望亲密和确认，害怕被抛弃，需要不断从伴侣那里获得 reassurance。你的情绪容易受对方态度影响，常处于「他是不是不爱我了」的警觉中。这源于早年不确定的关爱——有时得到回应，有时没有，让你学会了用强烈情绪吸引关注。",
+    stressDesc:"战模式：战模式是面对威胁时的一种主动攻击的本能反应。在焦虑型依恋中，战模式表现为用愤怒、指责、质问来索取关注和确认。你的愤怒背后是恐惧——害怕被抛弃、被忽视。",
+    portrait:"你像一只受伤的刺猬，想靠近，却先竖起了刺。你是用愤怒索取爱的「索爱者」。你的愤怒不是攻击，是渴望被拥抱的尖叫。你越在乎一个人，就越容易对他发火，因为你太怕失去。",
+    cause:"早年间，你可能发现只有当你「闹」的时候，父母才会关注你。或者你的情感需求常常被忽视，你哭没人理，但发脾气大人就来了。于是你学会了：愤怒是让人看见我的方式。你身体里住着一个小孩，他只会用喊叫说「抱抱我」。",
+    typical:"当对方没有及时回应时，内心会涌起强烈的恐慌，然后迅速转化为愤怒。你内心真正的独白是：「为什么你不理我？是不是不爱我了？」但说出口的却是尖锐的质问。事后你又后悔，因为你知道自己真正想要的是一个拥抱。",
+    summary:"你的爱炽热、真实、毫无保留，你愿意为在乎的人战斗，不会轻易放手。但你的攻击会推开你最爱的人，你常常在发泄后才发现自己真正要什么。你的愤怒背后，是巨大的深情，但你需要学会在愤怒爆发前，识别背后的恐惧。",
+    growth:["愤怒背后的恐惧：下次想发火时，问自己：「我现在真正害怕的是什么？是怕被抛弃，还是怕不被在乎？」","练习「脆弱」的表达：试着把「你怎么才回来！」换成「你没回来，我很担心你。」一开始会很难，但这是卸下盔甲的第一步。","建立「安全词」：和伴侣约定一个安全词，当你开始攻击时，对方说这个词，提醒你停下来。比如「刺猬」，然后你们暂停5分钟。"]
+  },
+  "焦虑型 - 逃模式":{
+    name:"追随者",
+    attachmentDesc:"焦虑型依恋：焦虑型依恋的核心特征是高焦虑+低回避。你极度渴望亲密和确认，害怕被抛弃，需要不断从伴侣那里获得 reassurance。你的情绪容易受对方态度影响，常处于「他是不是不爱我了」的警觉中。这源于早年不确定的关爱——有时得到回应，有时没有，让你学会了用紧盯来防止失去。",
+    stressDesc:"逃模式：逃模式是面对威胁时的一种逃离现场的本能反应。在焦虑型依恋中，逃模式表现为通过「追」来防止对方逃离——你追得越紧，对方越想逃，形成恶性循环。",
+    portrait:"你像影子，紧紧追着光，却永远追不上。你是紧紧追随伴侣的「追随者」。你的爱像藤蔓，缠绕得太紧，常常让对方喘不过气。你追得越紧，对方越想逃，你越怕失去，越抓得紧。",
+    cause:"你可能经历过重要他人的突然离开或情感抽离，这让你对分离特别敏感。你的内心有一个信念：「只要我盯得够紧，他就不会消失。」那个小时候害怕被丢下的你，还没有学会：爱不是看守，是信任。",
+    typical:"你总是想时刻知道对方在哪里、和谁在一起。当对方没有及时回复消息时，内心会涌起巨大的恐慌：「他是不是不在乎我了？」你忍不住发消息追问，但越追问，对方越沉默。你内心真正渴望的，是那种被紧紧抓住的安全感。",
+    summary:"你全心全意付出，对关系极度忠诚。你敏感细腻，能察觉到对方微妙的情绪变化。但你的爱容易变成捆绑，让对方窒息。你把太多自我价值建立在对方身上，需要学会独处，学会在一个人时也感到安全。",
+    growth:["每周留出「我时间」：每周至少半天，完全属于自己。可以做任何事，但前提是：不和对方在一起，也不联系对方。","建立「信任实验」：当你想发消息追问时，试着等一等。从等10分钟开始，慢慢延长到1小时、半天。你会发现，世界并没有崩塌。","培养一个自己的爱好：找一个对方不参与、只属于你的事情做，慢慢找回「我一个人也很好」的感觉。"]
+  },
+  "焦虑型 - 僵模式":{
+    name:"无助者",
+    attachmentDesc:"焦虑型依恋：焦虑型依恋的核心特征是高焦虑+低回避。你极度渴望亲密和确认，害怕被抛弃，需要不断从伴侣那里获得 reassurance。你的情绪容易受对方态度影响，常处于「他是不是不爱我了」的警觉中。这源于早年不确定的关爱——有时得到回应，有时没有，让你在冲突时容易陷入无助。",
+    stressDesc:"僵模式：僵模式是面对威胁时的一种冻结本能反应。在焦虑型依恋中，僵模式表现为在冲突中大脑空白、身体僵硬、无法表达。你太想挽回，却动弹不得。",
+    portrait:"你像一只被车灯照住的鹿，危险来临时，你反而动不了。在关系危机中，你会瞬间变成无助的「冻结者」。你的身体记住了一种古老的生存策略：如果不动，危险可能就过去了。",
+    cause:"童年时，面对无法承受的冲突或忽视，你可能学会了用「僵住」来保护自己——因为什么都做不了，就不用面对痛苦。那个小孩躲在角落里，捂住耳朵，等风暴过去。现在你长大了，但面对冲突，你还是会缩回那个角落。",
+    typical:"当对方说「我们谈谈」时，你瞬间大脑空白，心跳加速，什么都说不出来。你想解释，想挽回，但身体像被钉住一样。你只能流泪，内心疯狂呼喊着：「求你别走，我不知道该怎么办！」但声音却卡在喉咙里。",
+    summary:"你对危险很敏感，能察觉关系的微妙变化。你不是不在乎，你是太在乎了，反而动弹不得。但你的僵住会让对方以为你冷漠、不在乎。你的眼泪是真的，你的痛苦是真的，但你需要学会在僵住时给自己一个信号，让自己慢慢解冻。",
+    growth:["建立「解冻暗号」：和伴侣约定一个暗号，比如当你僵住时，你说「红灯」，对方就知道你需要时间，不是拒绝。","从小动作开始：僵住时，试着先动一下手指，再动一下手腕，慢慢让身体苏醒。告诉自己：「我现在是安全的。」","准备一句话：提前练习一句话，比如「给我一分钟，我想想怎么说」。僵住时，用力说出这句话，它会是你的救命稻草。"]
+  },
+  "焦虑型 - 讨好模式":{
+    name:"取悦者",
+    attachmentDesc:"焦虑型依恋：焦虑型依恋的核心特征是高焦虑+低回避。你极度渴望亲密和确认，害怕被抛弃，需要不断从伴侣那里获得 reassurance。你的情绪容易受对方态度影响，常处于「他是不是不爱我了」的警觉中。这源于早年不确定的关爱——有时得到回应，有时没有，让你学会了用讨好换取关注。",
+    stressDesc:"讨好模式：讨好模式是面对威胁时的一种迎合他人的本能反应。在焦虑型依恋中，讨好模式表现为通过付出、取悦来防止被抛弃。你相信只要自己足够好，对方就不会离开。",
+    portrait:"你像蜡烛，燃烧自己，照亮别人，直到把自己烧成灰。你是关系里的「取悦者」，以为只要付出足够多，就不会被抛弃。你把讨好当成了爱的货币，却忘了真正的爱不需要购买。",
+    cause:"你可能从小被教导：「要乖，要懂事，大人才喜欢。」于是你学会了用讨好换取关注和认可。你把自我价值建立在别人的满意上，认为只要自己够好，够完美，就不会被丢下。你心里住着一个小孩，他总在说：「我乖，别不要我。」",
+    typical:"你总是记得对方的喜好，小心翼翼地避免任何可能让对方不高兴的事。你内心独白是：「只要我做得够好，他就不会离开。」但当你的付出被视作理所当然时，你会感到深深的委屈：「我为你做了这么多，你为什么还不满足？」你渴望被看见，却不敢直接说出来。",
+    summary:"你极其体贴，愿意为关系付出一切，让身边的人被照顾得很好。但你的讨好常常让你失去自己，你用付出来换取爱，但真正的爱不是交易。你需要学会：即使我不做什么，我也值得被爱。",
+    growth:["每周做一件「为自己」的事：做一件纯粹为自己、不求任何人满意的事。哪怕只是买一束自己喜欢的花。","练习说「不」：当不想做某事时，试着说：「今天我不想做。」从最小的事情开始，然后观察，天会不会塌。","区分「付出」和「交易」：问问自己：「如果我什么都不做，ta还会喜欢我吗？」如果答案是「不会」，那这段关系值得重新审视。"]
+  },
+  "回避型 - 战模式":{
+    name:"孤傲者",
+    attachmentDesc:"回避型依恋：回避型依恋的核心特征是低焦虑+高回避。你重视独立自主，习惯依靠自己，对亲密关系保持警惕。当他人试图靠近时，你会本能地感到不适，想要拉开距离。这源于早年间依赖他人却得不到回应的经历——你学会了：不期待，就不会失望；不需要，就不会受伤。",
+    stressDesc:"战模式：战模式是面对威胁时的一种主动反击的本能反应。在回避型依恋中，战模式表现为用冷漠、轻蔑、攻击性来保持距离，防止他人靠近。你的「战」不是为了征服，而是为了推开。",
+    portrait:"你像悬崖上的鹰，孤独，骄傲，不允许任何人靠近。你是用骄傲筑起高墙的「孤傲者」。你的冷漠是一种保护，你的轻蔑是一道墙。你看似强大，实则是一个害怕被看穿的逃兵。",
+    cause:"早年间，你可能发现依赖别人只会带来失望。你伸出手，没人握；你哭，没人理。于是你学会了：「我不需要任何人。」你的骄傲是一种防御——既然得不到爱，那就表现得不需要爱。你把心锁进保险柜，钥匙扔进海里，然后告诉自己：「我不需要打开。」",
+    typical:"当有人试图靠近你时，你内心会升起一股警惕：「她想要什么？她会不会看透我？」你本能地用冷漠拉开距离，用轻蔑掩饰慌乱。但深夜独处时，你会感到一阵空洞，随即又用「我一个人挺好」把它压下去。你渴望被理解，又害怕被看穿。",
+    summary:"你独立自主，有清晰的边界，不被人随意入侵。你的骄傲让你不轻易低头，有骨气。但你的骄傲让你推开真正关心你的人，你习惯用冷漠掩饰脆弱，但没人能穿透你的墙。你需要承认：需要别人不可耻。",
+    growth:["承认一个小小的需要：试着对信任的人说一句：「其实我也有点需要你。」从小事开始，比如「今天有点累，想找人聊聊天」。","拆掉一块墙砖：每周主动分享一件小事，不是观点，是感受。比如「今天看到那只猫，突然觉得很温暖」。","练习接受善意：当有人对你好时，不要说「不用」，试着说「谢谢」。接受本身，就是一种练习。"]
+  },
+  "回避型 - 逃模式":{
+    name:"逃离者",
+    attachmentDesc:"回避型依恋：回避型依恋的核心特征是低焦虑+高回避。你重视独立自主，习惯依靠自己，对亲密关系保持警惕。当他人试图靠近时，你会本能地感到不适，想要拉开距离。这源于早年间依赖他人却得不到回应的经历——你学会了：不期待，就不会失望；不需要，就不会受伤。",
+    stressDesc:"逃模式：逃模式是面对威胁时的一种逃离现场的本能反应。在回避型依恋中，逃模式表现为当关系变得亲密或对方产生期待时，你会本能地想离开。你害怕被束缚、被控制，所以永远给自己留好退路。",
+    portrait:"你像风，自由，但从未停留。你是亲密关系里的「逃离者」，永远在准备离开。任何可能束缚你的东西，都会触发你的逃跑本能。你相信「靠山山倒，靠人人跑」，所以只靠自己。",
+    cause:"你可能经历过被过度控制或入侵，于是你把独立视为安全。有人靠近，你的第一反应是：「他要什么？他会怎么束缚我？」你的身体记住了：自由=安全，亲密=危险。于是你总是在跑，却不知道自己为什么跑。",
+    typical:"当关系变得稳定、对方开始规划未来时，你内心会涌起一股莫名的恐慌。你不由自主地开始疏远，找各种理由减少见面。你内心独白是：「我还没准备好，我怕被绑住。」但你知道，你害怕的其实是依赖上一个人后，再被抛弃。",
+    summary:"你极度独立，不给人添麻烦，有自己完整的世界。你清醒自知，不轻易陷入纠缠。但你的逃离常常伤害真心对你的人，你不敢深入任何关系，永远停在浅滩。你需要承认：亲密不一定是束缚。",
+    growth:["多待一小时：当你想逃时，试着多留一小时。就一小时。看看会发生什么。","写下你的恐惧：每次想逃时，拿出一张纸，写下：「我害怕的是……」然后问自己：这个害怕是真的，还是我过去的记忆？","练习「小责任」：从很小的承诺开始，比如「明天我给你带杯咖啡」。然后履行它。慢慢建立对承诺的信任。"]
+  },
+  "回避型 - 僵模式":{
+    name:"石墙者",
+    attachmentDesc:"回避型依恋：回避型依恋的核心特征是低焦虑+高回避。你重视独立自主，习惯依靠自己，对亲密关系保持警惕。当他人试图靠近时，你会本能地感到不适，想要拉开距离。这源于早年间依赖他人却得不到回应的经历——你学会了：不期待，就不会失望；不需要，就不会受伤。",
+    stressDesc:"僵模式：僵模式是面对威胁时的一种冻结本能反应。在回避型依恋中，僵模式表现为在情绪冲突中完全沉默、情感冻结。不是你没有感受，而是感受太多，只能封存。",
+    portrait:"你像一堵墙，沉默，冰冷，无法穿透。在冲突中，你会变成一堵沉默的「石墙」。不是你没有感受，是你的感受太多，多到只能封存。你不知道怎么打开自己，因为从来没人教过你。",
+    cause:"小时候，你也许曾试图表达情感，但被忽略、被嘲笑、被惩罚。「哭什么哭？」「有什么好难过的？」于是你学会了把情感封存起来，因为说出来只会更受伤。沉默成了你最安全的掩体。你在墙后面，安全，但也孤独。",
+    typical:"当伴侣情绪激动地要求你回应时，你内心波涛汹涌，但脸上毫无表情。你想说「我在乎你」，但嘴巴像被缝住。你想伸手抱住对方，但身体僵硬。你只能沉默，内心却在呐喊：「我不知道怎么说，但我真的不想失去你。」",
+    summary:"你情绪稳定，不会失控，在风暴中能保持冷静。但你的沉默比争吵更伤人，你让对方在墙上撞得头破血流，却得不到回应。你有深度，只是没人能进入。你需要学会：哪怕只说「我现在说不出来」，也是回应。",
+    growth:["给沉默配一句话：下次沉默时，试着用力说出一句：「我现在说不出来，但我愿意听你说。」","用文字表达：如果说不出口，试着用微信或纸条写下来。哪怕只是几个字：「我在乎你，只是说不出来。」","练习小分享：每天分享一件极小的事，比如「今天午饭很好吃」。从最安全的分享开始，慢慢打开一条缝。"]
+  },
+  "回避型 - 讨好模式":{
+    name:"疏离者",
+    attachmentDesc:"回避型依恋：回避型依恋的核心特征是低焦虑+高回避。你重视独立自主，习惯依靠自己，对亲密关系保持警惕。当他人试图靠近时，你会本能地感到不适，想要拉开距离。这源于早年间依赖他人却得不到回应的经历——你学会了：不期待，就不会失望；不需要，就不会受伤。",
+    stressDesc:"讨好模式：讨好模式是面对威胁时的一种迎合他人的本能反应。在回避型依恋中，讨好模式表现为用行动代替情感——你会做所有「该做」的事，但避免情感交流。这是一种用「做事」来替代「感受」的策略。",
+    portrait:"你像一台精密的机器人，完成所有程序，唯独没有温度。你是用行动替代情感的「疏离者」。你会做所有「该做」的事，但你不谈感情。你以为这就是爱，直到对方说「我要的不是这个」。",
+    cause:"你学到的是：爱就是做事，而不是谈情。你的家庭可能重视行动和成就，轻视情感表达。「行动胜于言语」是你听到最多的话。于是你把「解决问题」当作爱的语言，却不知道对方需要的是情感回应。你不是不爱，是你不知道爱还有另一种样子。",
+    typical:"当伴侣生病时，你默默买药、煮粥，做所有能做的事。但当对方说「你能不能陪陪我」时，你内心困惑：「我不是一直在做吗？还要我怎样？」你无法理解，对方要的不是行动，而是你坐在身边，哪怕什么都不做。",
+    summary:"你务实可靠，行动力强，靠谱，答应的事一定做到。但你以为行动就够了，忽略了情感表达的重要性。你的爱藏在行动里，但对方可能看不见。你需要学习用语言表达感受，让人知道你的行动背后，是爱。",
+    growth:["给行动配上语言：下次做事时，加一句话。比如煮粥时，说一句：「我希望你快点好起来。」","每天说一次感受：每天对重要的人说一次感受，从最简单的开始：「今天看到你笑，我很开心。」","练习「无用」的陪伴：每周留出30分钟，什么都不做，只是坐在对方旁边。不说话，不做事，只是存在。你会发现，这比做任何事都重要。"]
+  },
+  "恐惧型 - 战模式":{
+    name:"刺猬型",
+    attachmentDesc:"恐惧型依恋：恐惧型依恋的核心特征是高焦虑+高回避的矛盾状态。你既极度渴望亲密，又深深害怕受伤；你想靠近，又随时准备逃离。这种矛盾源于早期关系中「既需要照顾者，又害怕照顾者」的混乱体验——给你温暖的人，也给了你伤痛。于是你卡在中间，进退都是痛。",
+    stressDesc:"战模式：战模式是面对威胁时的一种主动反击的本能反应。在恐惧型依恋中，战模式表现为用愤怒、攻击来掩盖恐惧。你的愤怒不是真的想伤害对方，而是绝望的呼喊：「别离开我！」你越害怕失去，就越容易先发火。",
+    portrait:"你是一只刺猬，渴望靠近，却先竖起所有的刺。你的爱带着刺，你的愤怒是渴望被拥抱的尖叫。你越在乎一个人，就越容易对他发火，因为你太怕失去。",
+    cause:"你的成长经历充满了矛盾：你需要爱，但爱往往伴随着伤害。给你温暖的人，也给了你伤痛。于是你学会了：先发制人，用攻击掩盖恐惧。你的愤怒其实是对被抛弃的绝望防御。你的身体记住了：靠近=危险，但远离=孤独。你卡在中间，进退都是痛。",
+    typical:"当对方没有及时回应时，你的第一反应不是担心，而是愤怒：「他凭什么这样对我？」你内心真正的声音是：「求你别离开我。」但说出口的却是尖锐的质问。争吵过后，你独自懊悔：「我为什么总是这样？」你渴望靠近，却亲手推开了对方。",
+    summary:"你的爱炽热、真实、毫无保留，你愿意为在乎的人战斗，不会轻易放手。但你的攻击会推开你最爱的人，你常常在发泄后才发现自己真正要什么。你的愤怒背后，是巨大的深情，但你需要学会在愤怒爆发前，识别背后的恐惧。",
+    growth:["愤怒背后的恐惧：下次想发火时，问自己：「我现在真正害怕的是什么？是怕被抛弃，还是怕不被在乎？」","练习「脆弱」的表达：试着把「你怎么才回来！」换成「你没回来，我很担心你。」一开始会很难，但这是卸下盔甲的第一步。","建立「安全词」：和伴侣约定一个安全词，当你开始攻击时，对方说这个词，提醒你停下来。比如「刺猬」，然后你们暂停5分钟。"]
+  },
+  "恐惧型 - 逃模式":{
+    name:"鸵鸟型",
+    attachmentDesc:"恐惧型依恋：恐惧型依恋的核心特征是高焦虑+高回避的矛盾状态。你既极度渴望亲密，又深深害怕受伤；你想靠近，又随时准备逃离。这种矛盾源于早期关系中「既需要照顾者，又害怕照顾者」的混乱体验——给你温暖的人，也给了你伤痛。于是你卡在中间，进退都是痛。",
+    stressDesc:"逃模式：逃模式是面对威胁时的一种逃离现场的本能反应。在恐惧型依恋中，逃模式表现为在关系即将深入时本能地想离开。你不是不爱，而是太怕失去，所以选择先离开。只要我先走，就不会被你丢下。",
+    portrait:"你是一只鸵鸟，把头埋进沙子，以为看不见危险就不存在。你是关系中的「逃离者」，但不是因为不爱，而是因为太怕。你总在关系最好的时候，预演告别。",
+    cause:"你可能从小就发现，逃离冲突比面对容易得多。也许你经历过无法承受的争吵或抛弃，于是你的身体记住了：只要跑得够快，伤害就追不上。但成年后，你逃离的往往不再是真实的危险，而是内心的恐惧。那个小时候的你，还在拼命跑。",
+    typical:"当关系进展顺利、对方开始规划未来时，你内心会突然涌起一阵恐慌。你不由自主地想：「万一以后分手怎么办？我会受不了的。」于是你开始疏远，找借口减少见面。你内心独白是：「只要我先离开，就不会被抛弃。」但你真正渴望的，是有人能留住你。",
+    summary:"你敏感，能察觉关系中的危险信号；你保护自己，不轻易受伤。但你的逃跑常常伤害真心对你的人，你错过了很多本来可以美好的关系。你需要区分：这是真实的危险，还是我过去的恐惧？",
+    growth:["区分「过去」和「现在」：当想逃时，问自己：「现在真的有危险，还是我想起了过去的危险？」","停留实验：下次想逃时，试着多留一天。就一天。观察这一天里，有没有发生你害怕的事。","建立「安全清单」：写下所有证据，证明你现在是安全的。比如「他从来没有伤害过我」「他一直很稳定」。想逃时，拿出来读一遍。"]
+  },
+  "恐惧型 - 僵模式":{
+    name:"冻鹿型",
+    attachmentDesc:"恐惧型依恋：恐惧型依恋的核心特征是高焦虑+高回避的矛盾状态。你既极度渴望亲密，又深深害怕受伤；你想靠近，又随时准备逃离。这种矛盾源于早期关系中「既需要照顾者，又害怕照顾者」的混乱体验——给你温暖的人，也给了你伤痛。于是你卡在中间，进退都是痛。",
+    stressDesc:"僵模式：僵模式是面对威胁时的一种冻结本能反应。在恐惧型依恋中，僵模式表现为冲突时大脑空白、身体僵硬、无法表达。你的身体记住了一种古老的生存策略——如果不动，危险可能就注意不到我。",
+    portrait:"当危险来临时，你会像被车灯照住的鹿，完全僵住。你是关系中的「冻结者」，在冲突爆发时，你的大脑会空白，身体会僵硬，什么也做不了。不是不想做，是做不了。",
+    cause:"在早年的高压或恐惧环境中，你可能发现「不动」是最后的保护——如果我不动，危险可能就注意不到我。这种原始反应被锁在身体里，成年后面对冲突，你依然会瞬间冻结。你的身体比你的意识先知道危险。",
+    typical:"当冲突爆发时，你瞬间大脑空白，身体僵硬，说不出话，动不了。你内心疯狂呼喊：「我不想这样！我说点什么！」但嘴巴像被封住。你只能眼睁睁看着对方失望离开，事后反复自责：「我为什么又这样？」你的身体，比你先知道害怕。",
+    summary:"你对危险极度敏感，你不是不在乎，你是太在乎了，反而动弹不得。你有很深的感受，只是被冻住了。但你的僵住会让对方以为你冷漠、不在乎。你需要学会在僵住时给自己一个信号，让自己慢慢解冻。",
+    growth:["建立「解冻暗号」：和伴侣约定一个暗号，比如当你僵住时，你说「鹿」，对方就知道你需要时间，不是拒绝。","从小动作开始：僵住时，试着先动一下脚趾，再动一下手指，慢慢让身体苏醒。告诉自己：「我现在是安全的，我可以动。」","准备一句话：提前练习一句话，比如「我现在太慌了，给我一分钟」。僵住时，用力说出这句话，它会是你的解冻开关。"]
+  },
+  "恐惧型 - 讨好模式":{
+    name:"变色龙型",
+    attachmentDesc:"恐惧型依恋：恐惧型依恋的核心特征是高焦虑+高回避的矛盾状态。你既极度渴望亲密，又深深害怕受伤；你想靠近，又随时准备逃离。这种矛盾源于早期关系中「既需要照顾者，又害怕照顾者」的混乱体验——给你温暖的人，也给了你伤痛。于是你卡在中间，进退都是痛。",
+    stressDesc:"讨好模式：讨好模式是面对威胁时的一种迎合他人的本能反应。在恐惧型依恋中，讨好模式表现为不断调整自己，变成别人期待的样子。你害怕一旦停止讨好就会被抛弃，却在这个过程中失去了自己。",
+    portrait:"你像变色龙，随着环境改变颜色，却忘了自己原本是什么颜色。你是没有固定形状的「讨好者」，总是变成别人期待的样子。你读得懂所有暗示，察觉得了所有情绪波动，你小心翼翼地调整自己，只为了维持表面的平静。",
+    cause:"你很可能在一个需要高度警觉才能安全的环境中长大——你需要不断调整自己去适应大人，才能避免冲突或获得关注。你练就了察言观色的本领，却失去了自己的形状。讨好成了你生存的保障。那个小孩对自己说：「只要我变成他们要的样子，我就安全了。」",
+    typical:"你总是能敏锐地察觉对方的情绪，并下意识地调整自己的言行去迎合。你内心有一个声音：「只要让他高兴，关系就能维持。」但你很少问自己想要什么。深夜独处时，你常感到空虚，对着镜子问：「我到底是谁？」你害怕一旦停止讨好，就会被抛弃。",
+    summary:"你有极强的共情力和察言观色的能力，能和任何人相处融洽。但你的代价是完全失去了自己，你不知道自己的喜好、边界、底线。你的关系都是你「演」出来的，不是真实的。你需要练习找到自己，哪怕只是小小的一角。",
+    growth:["每天问自己一次：「如果没有人看着，我想要什么？」然后记下来。哪怕只是「今天想吃草莓」。","练习表达不同：当和他人意见不同时，试着说：「我好像不太一样，我觉得……」从最小的分歧开始。","建立「我」清单：每周记录三件你真正喜欢的事、三个你真正的观点。慢慢拼凑出「我」的样子。","安全实验：在一个安全的关系中，试着说一次「我不喜欢这个」。看看对方是不是真的会离开。通常，你会发现，真实的你也被爱着。"]
+  }
+};
+
+// ===== STATE =====
+var currentQuestion = 0;
+var lastRenderedQuestionIndex = -1;
+var answers = {};
+
+// ===== PASSWORD CHECK =====
+function checkPassword() {
+  const input = document.getElementById('passwordInput').value.trim();
+  const error = document.getElementById('passwordError');
+  const modal = document.getElementById('passwordModal');
+  const ok = validPasswords.some(function(p) { return p === input; });
+  if (ok) {
+    try { sessionStorage.setItem('psych_test_access', 'true'); } catch (e) {}
+    modal.classList.add('hidden');
+  } else {
+    error.style.display = 'block';
+    document.getElementById('passwordInput').value = '';
+    document.getElementById('passwordInput').focus();
+  }
+}
+
+// Handle Enter key on password input
+function handlePasswordKeydown(event) {
+  if (event.key === 'Enter') {
+    checkPassword();
+  }
+}
+
+// Initialize on DOM ready
+document.addEventListener('DOMContentLoaded', function() {
+  // Check if already authenticated
+  let isAuth = false;
+  try {
+    isAuth = sessionStorage.getItem('psych_test_access') === 'true';
+  } catch (e) {
+    console.log('sessionStorage not available');
+  }
+  
+  const modal = document.getElementById('passwordModal');
+  const passwordInput = document.getElementById('passwordInput');
+  
+  if (isAuth) {
+    modal.classList.add('hidden');
+  }
+  var footer = document.getElementById('siteFooter');
+  if (footer) footer.style.display = 'none';
+
+  // Add Enter key support
+  passwordInput.addEventListener('keydown', handlePasswordKeydown);
+
+  // Focus password input
+  passwordInput.focus();
+
+  // Hide loading overlay
+  var overlay = document.getElementById('loadingOverlay');
+  setTimeout(function() {
+    overlay.classList.add('fade-out');
+    setTimeout(function() { overlay.style.display = 'none'; }, 500);
+  }, 800);
+  // Init Lucide icons (scroll button etc.)
+  if (window.lucide && typeof window.lucide.createIcons === 'function') { window.lucide.createIcons(); }
+  document.body.classList.toggle('intro-active', document.getElementById('introPage').classList.contains('active'));
+});
+
+// ===== FUNCTIONS =====
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+  document.body.classList.toggle('intro-active', id === 'introPage');
+  var footer = document.getElementById('siteFooter');
+  if (footer) footer.style.display = (id === 'resultPage') ? 'block' : 'none';
+  footer && footer.setAttribute('aria-hidden', id !== 'resultPage');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function startTest() {
+  currentQuestion = 0;
+  Object.keys(answers).forEach(k => delete answers[k]);
+  showPage('testPage');
+  renderQuestion();
+}
+
+function goHome() {
+  showPage('introPage');
+}
+
+function toggleIntroDetail() {
+  var el = document.getElementById('introDetailContent');
+  var btn = document.getElementById('introDetailToggle');
+  if (el && btn) {
+    el.classList.toggle('show');
+    btn.textContent = el.classList.contains('show') ? '收起' : '详情';
+  }
+}
+
+function renderQuestion() {
+  const idx = currentQuestion;
+  const total = questions.length;
+
+  var pct = (((idx + 1) / total) * 100).toFixed(1);
+  document.getElementById('progressText').textContent = '第 ' + (idx + 1) + ' 题 / 共 ' + total + ' 题 (' + pct + '%)';
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('questionLabel').textContent = idx < 20 ? `依恋维度 · 第 ${idx + 1} 题` : `应激模式 · 第 ${idx + 1} 题`;
+  document.getElementById('questionText').textContent = questions[idx];
+
+  var group = document.getElementById('ratingGroup');
+  group.innerHTML = '';
+  for (var i = 1; i <= 5; i++) {
+    var opt = document.createElement('div');
+    opt.className = 'rating-option' + (answers[idx] === i ? ' selected' : '');
+    opt.onclick = (function(v) { return function() { selectRating(v); }; })(i);
+    opt.innerHTML = '<div class="rating-dot"></div><span class="rating-label">' + (ratingLabels[i] || '') + '</span>';
+    group.appendChild(opt);
+  }
+
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  prevBtn.disabled = idx === 0;
+  prevBtn.style.display = idx === 0 ? 'none' : '';
+  if (idx === total - 1) {
+    nextBtn.textContent = '查看结果';
+  } else {
+    nextBtn.textContent = '下一题';
+  }
+  nextBtn.disabled = !answers.hasOwnProperty(idx);
+  nextBtn.style.opacity = answers.hasOwnProperty(idx) ? '1' : '.5';
+
+  // 仅切换题目时播放 slideUp，避免选项点击时整块重绘导致抖动
+  var area = document.getElementById('questionArea');
+  if (area && idx !== lastRenderedQuestionIndex) {
+    area.style.animation = 'none';
+    area.offsetHeight;
+    area.style.animation = 'slideUp .35s ease';
+    lastRenderedQuestionIndex = idx;
+  }
+}
+
+function selectRating(value) {
+  playSelectSound();
+  answers[currentQuestion] = value;
+  renderQuestion();
+  setTimeout(function() { nextQuestion(); }, 180);
+}
+
+function nextQuestion() {
+  if (!answers.hasOwnProperty(currentQuestion)) return;
+  if (currentQuestion < questions.length - 1) {
+    currentQuestion++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function prevQuestion() {
+  if (currentQuestion > 0) {
+    currentQuestion--;
+    renderQuestion();
+  }
+}
+
+function calculateResult() {
+  // 焦虑维度：题1,3,5,7,9,11,12,14,15,16,17,19（共12题，0-based: 0,2,4,6,8,10,11,13,14,15,16,18）
+  const anxietyIdx = [0,2,4,6,8,10,11,13,14,15,16,18];
+  // 回避维度：题2,4,6,8,10,13,18,20（共8题，0-based: 1,3,5,7,9,12,17,19）
+  const avoidanceIdx = [1,3,5,7,9,12,17,19];
+  const anxietyAvg = anxietyIdx.reduce((s, i) => s + (answers[i]||3), 0) / 12;
+  const avoidanceAvg = avoidanceIdx.reduce((s, i) => s + (answers[i]||3), 0) / 8;
+
+  let attachmentType;
+  if (anxietyAvg <= 3.0 && avoidanceAvg <= 3.0) attachmentType = "安全型";
+  else if (anxietyAvg > 3.0 && avoidanceAvg <= 3.0) attachmentType = "焦虑型";
+  else if (anxietyAvg <= 3.0 && avoidanceAvg > 3.0) attachmentType = "回避型";
+  else attachmentType = "恐惧型";
+
+  // 战: 题21,25,29,33 → 20,24,28,32（4题）
+  const fightIdx = [20,24,28,32];
+  // 逃: 题22,26,30,34,38,39,40 → 21,25,29,33,37,38,39（7题）
+  const flightIdx = [21,25,29,33,37,38,39];
+  // 僵: 题23,27,31,35,37 → 22,26,30,34,36（5题）
+  const freezeIdx = [22,26,30,34,36];
+  // 讨好: 题24,28,32,36 → 23,27,31,35（4题）
+  const fawnIdx = [23,27,31,35];
+
+  const fightAvg = fightIdx.reduce((s,i) => s+(answers[i]||3),0) / 4;
+  const flightAvg = flightIdx.reduce((s,i) => s+(answers[i]||3),0) / 7;
+  const freezeAvg = freezeIdx.reduce((s,i) => s+(answers[i]||3),0) / 5;
+  const fawnAvg = fawnIdx.reduce((s,i) => s+(answers[i]||3),0) / 4;
+
+  const maxAvg = Math.max(fightAvg, flightAvg, freezeAvg, fawnAvg);
+  const stressModes = [];
+  if (fightAvg === maxAvg) stressModes.push("战模式");
+  if (flightAvg === maxAvg) stressModes.push("逃模式");
+  if (freezeAvg === maxAvg) stressModes.push("僵模式");
+  if (fawnAvg === maxAvg) stressModes.push("讨好模式");
+  const stressMode = stressModes[0];
+  const stressModeTie = stressModes.length > 1;
+
+  return {
+    attachmentType, stressMode, stressModeTie, stressModes,
+    profileKey: `${attachmentType} - ${stressMode}`,
+    anxietyAvg: anxietyAvg.toFixed(2),
+    avoidanceAvg: avoidanceAvg.toFixed(2),
+    stressAvgs: { fight: fightAvg, flight: flightAvg, freeze: freezeAvg, fawn: fawnAvg },
+    maxStressAvg: maxAvg
+  };
+}
+
+function showResult() {
+  const overlay = document.getElementById('loadingOverlay');
+  overlay.style.display = 'flex';
+  overlay.style.opacity = '1';
+  overlay.classList.remove('fade-out');
+  document.querySelector('.loading-text').innerHTML = '正在分析你的回答<span class="loading-dots"></span>';
+
+  setTimeout(() => {
+    const result = calculateResult();
+    const profile = profiles[result.profileKey];
+    if (!profile) {
+      alert('结果计算出错，请重新测试。');
+      overlay.classList.add('fade-out');
+      return;
+    }
+
+    var sa = result.stressAvgs;
+    var anx = parseFloat(result.anxietyAvg);
+    var avo = parseFloat(result.avoidanceAvg);
+    var stressSubtitle = result.stressModeTie ? '（' + result.stressModes.join('、') + ' 并存）' : '';
+
+    // 坐标图：焦虑(x) 回避(y)，0-5，绘图区 50-210，原点在左下
+    var x0 = 50, x5 = 210, y0 = 210, y5 = 50, w = 160, h = 160;
+    var px = function(v){ return x0 + (v / 5) * w; };
+    var py = function(v){ return y0 - (v / 5) * h; };
+    var cx = px(anx);
+    var cy = py(avo);
+    // 安全区：焦虑与回避均 ≤3，即矩形 (x0,y0) 到 (px(3), py(3))
+    var x3 = px(3), y3 = py(3);
+    var tick = [];
+    for (var t = 0; t <= 5; t++) {
+      var tx = px(t), ty = py(t);
+      tick.push('<line x1="' + tx + '" y1="' + y0 + '" x2="' + tx + '" y2="' + (y0 + 4) + '" stroke="#999" stroke-width="1"/>');
+      tick.push('<text x="' + tx + '" y="' + (y0 + 16) + '" text-anchor="middle" font-size="10" fill="#555">' + t + '</text>');
+      tick.push('<line x1="' + x0 + '" y1="' + ty + '" x2="' + (x0 - 4) + '" y2="' + ty + '" stroke="#999" stroke-width="1"/>');
+      tick.push('<text x="' + (x0 - 10) + '" y="' + (ty + 4) + '" text-anchor="end" font-size="10" fill="#555">' + t + '</text>');
+    }
+    var coordSvg = '<svg class="result-coord-svg" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">' +
+      '<!-- 安全区背景 -->' +
+      '<rect x="' + x0 + '" y="' + y3 + '" width="' + (x3 - x0) + '" height="' + (y0 - y3) + '" fill="rgba(155,171,138,0.2)" stroke="rgba(155,171,138,0.5)" stroke-width="1" stroke-dasharray="6 4"/>' +
+      '<text x="' + (x0 + (x3 - x0) / 2) + '" y="' + (y3 + (y0 - y3) / 2 - 6) + '" text-anchor="middle" font-size="11" fill="#6b7c5a" font-weight="600">安全区</text>' +
+      '<text x="' + (x0 + (x3 - x0) / 2) + '" y="' + (y3 + (y0 - y3) / 2 + 8) + '" text-anchor="middle" font-size="9" fill="#6b7c5a">(焦虑≤3 且 回避≤3)</text>' +
+      '<!-- 2.5 分参考线 -->' +
+      '<line x1="' + px(2.5) + '" y1="' + y5 + '" x2="' + px(2.5) + '" y2="' + y0 + '" stroke="#b0b0b0" stroke-width="1" stroke-dasharray="5 4"/>' +
+      '<line x1="' + x0 + '" y1="' + py(2.5) + '" x2="' + x5 + '" y2="' + py(2.5) + '" stroke="#b0b0b0" stroke-width="1" stroke-dasharray="5 4"/>' +
+      '<!-- 3 分边界线（安全区边界） -->' +
+      '<line x1="' + x3 + '" y1="' + y5 + '" x2="' + x3 + '" y2="' + y0 + '" stroke="#9bab8a" stroke-width=".8" stroke-dasharray="4 3" opacity=".8"/>' +
+      '<line x1="' + x0 + '" y1="' + y3 + '" x2="' + x5 + '" y2="' + y3 + '" stroke="#9bab8a" stroke-width=".8" stroke-dasharray="4 3" opacity=".8"/>' +
+      '<!-- 坐标轴 -->' +
+      '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x5 + '" y2="' + y0 + '" stroke="#333" stroke-width="1.2"/>' +
+      '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + y5 + '" stroke="#333" stroke-width="1.2"/>' +
+      tick.join('') +
+      '<!-- 轴标签 -->' +
+      '<text x="' + (x0 + w / 2) + '" y="238" text-anchor="middle" font-size="12" fill="#333" font-weight="600">焦虑倾向</text>' +
+      '<text x="12" y="' + (y5 + h / 2) + '" text-anchor="middle" font-size="12" fill="#333" font-weight="600" transform="rotate(-90,12,' + (y5 + h / 2) + ')">回避倾向</text>' +
+      '<!-- 四象限标注 -->' +
+      '<text x="' + (x0 + (x3 - x0) / 2) + '" y="' + (y3 + (y0 - y3) / 2 + 22) + '" text-anchor="middle" font-size="9" fill="#7d8a94">安全</text>' +
+      '<text x="' + (x3 + (x5 - x3) / 2) + '" y="' + (y3 + (y0 - y3) / 2) + '" text-anchor="middle" font-size="9" fill="#7d8a94">焦虑</text>' +
+      '<text x="' + (x0 + (x3 - x0) / 2) + '" y="' + (y5 + (y3 - y5) / 2) + '" text-anchor="middle" font-size="9" fill="#7d8a94">回避</text>' +
+      '<text x="' + (x3 + (x5 - x3) / 2) + '" y="' + (y5 + (y3 - y5) / 2) + '" text-anchor="middle" font-size="9" fill="#7d8a94">恐惧</text>' +
+      '<!-- 用户点位 -->' +
+      '<circle class="coord-dot" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="8"/>' +
+      '</svg>';
+
+    // 蜘蛛图：战(上)逃(右)僵(下)讨好(左)，中心100,100，半径75
+    var r = 75;
+    var cx2 = 100;
+    var cy2 = 100;
+    var f = function(v){ return (v / 5) * r; };
+    var x1 = cx2;
+    var y1 = cy2 - f(sa.fight);
+    var x2 = cx2 + f(sa.flight);
+    var y2 = cy2;
+    var x3 = cx2;
+    var y3 = cy2 + f(sa.freeze);
+    var x4 = cx2 - f(sa.fawn);
+    var y4 = cy2;
+    var poly = [x1.toFixed(1),y1.toFixed(1), x2.toFixed(1),y2.toFixed(1), x3.toFixed(1),y3.toFixed(1), x4.toFixed(1),y4.toFixed(1)].join(' ');
+    var radarSvg = '<svg class="result-radar-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">' +
+      '<line x1="100" y1="100" x2="100" y2="25" stroke="#e07c5e" stroke-width="1.2" opacity=".7"/>' +
+      '<line x1="100" y1="100" x2="175" y2="100" stroke="#6B8CFF" stroke-width="1.2" opacity=".7"/>' +
+      '<line x1="100" y1="100" x2="100" y2="175" stroke="#7d8a94" stroke-width="1.2" opacity=".7"/>' +
+      '<line x1="100" y1="100" x2="25" y2="100" stroke="#9bab8a" stroke-width="1.2" opacity=".7"/>' +
+      '<polygon points="' + poly + '" fill="rgba(107,140,255,0.2)" stroke="#6B8CFF" stroke-width="2"/>' +
+      '<text x="100" y="18" text-anchor="middle" font-size="11" fill="#333">战</text>' +
+      '<text x="182" y="105" text-anchor="middle" font-size="11" fill="#333">逃</text>' +
+      '<text x="100" y="192" text-anchor="middle" font-size="11" fill="#333">僵</text>' +
+      '<text x="18" y="105" text-anchor="middle" font-size="11" fill="#333">讨好</text>' +
+      '</svg>';
+
+    var html =
+      '<div class="result-hero">' +
+        '<div class="result-badge">你的关系模式</div>' +
+        '<h1 class="result-title">' + result.attachmentType + ' · ' + result.stressMode.replace('模式', '') + '</h1>' +
+        '<p class="result-subtitle">' + profile.name + stressSubtitle + '</p>' +
+      '</div>' +
+
+      '<!-- 第一屏：依恋维度 + 应激反应 -->' +
+      '<div class="result-chart-module" style="animation-delay:.05s">' +
+        '<h4>依恋维度</h4>' +
+        '<p class="result-chart-scale">(0-5)</p>' +
+        '<div class="result-coord-wrap">' + coordSvg + '</div>' +
+        '<div class="result-coord-scores">焦虑倾向 ' + result.anxietyAvg + ' · 回避倾向 ' + result.avoidanceAvg + '</div>' +
+      '</div>' +
+      '<div class="result-chart-module" style="animation-delay:.08s">' +
+        '<h4>应激反应模式</h4>' +
+        '<div class="result-radar-wrap">' + radarSvg + '</div>' +
+        '<div class="result-radar-legend">' +
+          '<span><i style="background:#e07c5e"></i>战 ' + sa.fight.toFixed(1) + '</span>' +
+          '<span><i style="background:#6B8CFF"></i>逃 ' + sa.flight.toFixed(1) + '</span>' +
+          '<span><i style="background:#7d8a94"></i>僵 ' + sa.freeze.toFixed(1) + '</span>' +
+          '<span><i style="background:#9bab8a"></i>讨好 ' + sa.fawn.toFixed(1) + '</span>' +
+        '</div>' +
+      '</div>' +
+
+      '<!-- 第二屏：核心特质 + 典型感受 -->' +
+      '<div class="result-section portrait-section" style="animation-delay:.12s">' +
+        '<h3 class="result-heading">核心特质</h3>' +
+        (function(){ var a=profile.attachmentDesc; if(!a) return ''; var i=a.indexOf('\uFF1A'); return '<p>' + (i>=0 ? '<strong>' + a.substring(0,i+1) + '</strong>' + a.substring(i+1) : a) + '</p>'; })() +
+        (function(){ var s=profile.stressDesc; if(!s) return profile.portrait ? '<p>' + profile.portrait + '</p>' : ''; var i=s.indexOf('\uFF1A'); return '<p>' + (i>=0 ? '<strong>' + s.substring(0,i+1) + '</strong>' + s.substring(i+1) : s) + '</p>'; })() +
+      '</div>' +
+      '<div class="result-section" style="animation-delay:.15s">' +
+        '<h3 class="result-heading">典型感受</h3>' +
+        '<p>' + profile.typical + '</p>' +
+      '</div>' +
+
+      '<!-- 第三屏：模式形成原因 + 总结 + 成长指南 -->' +
+      '<div class="result-section" style="animation-delay:.18s">' +
+        '<h3 class="result-heading">模式形成原因</h3>' +
+        '<p>' + profile.cause + '</p>' +
+      '</div>' +
+      '<div class="result-section" style="animation-delay:.21s">' +
+        '<h3 class="result-heading">总结</h3>' +
+        '<p>' + profile.summary + '</p>' +
+      '</div>' +
+      '<div class="result-section" style="animation-delay:.24s">' +
+        '<h3 class="result-heading">成长指南</h3>' +
+        '<ul class="growth-list">' +
+          profile.growth.map(function(g){ return '<li>' + g + '</li>'; }).join('') +
+        '</ul>' +
+      '</div>' +
+
+      '<div class="restart-area">' +
+        '<button class="btn btn-primary" onclick="restartTest()">重新测试</button>' +
+        '<button class="btn btn-secondary" onclick="copyResultLink()">分享结果</button>' +
+      '</div>' +
+
+      '<!-- 页底：免责声明（与本站说明同水平上方） -->' +
+      '<div class="disclaimer result-page-disclaimer">' +
+        '<strong>免责声明：</strong>本测试结果基于用户选择生成，仅供娱乐和自我探索参考，不构成任何专业心理评估或医疗建议。如有需要，请咨询专业心理医生。<br><br>' +
+        '本测试基于依恋理论及压力应激理论模型独立开发，结果仅为用户提供一种了解自我的参考视角。<br><br>' +
+        '本测试结果不具备任何心理诊断或治疗功能，不构成任何医疗建议。<br><br>' +
+        '心理学测试结果受多种因素影响，包括测试时的情绪状态、环境因素等，建议以发展的眼光看待结果。<br><br>' +
+        '如果你有持续的情绪困扰或心理痛苦，严重影响日常生活、工作和人际关系，请务必寻求专业心理咨询师或精神科医生的帮助。<br><br>' +
+        '<span class="disclaimer-hotline">心理援助热线：希望 24 热线 400-161-9995</span>' +
+      '</div>';
+
+    document.getElementById('resultContent').innerHTML = html;
+    showPage('resultPage');
+    try {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+      else if (window.Lucide && typeof window.Lucide.createIcons === 'function') window.Lucide.createIcons();
+    } catch (e) {}
+
+    overlay.classList.add('fade-out');
+    setTimeout(() => { overlay.style.display = 'none'; }, 500);
+  }, 2000);
+}
+
+function restartTest() {
+  currentQuestion = 0;
+  Object.keys(answers).forEach(function(k){ delete answers[k]; });
+  showPage('introPage');
+}
+
+function copyResultLink() {
+  var url = window.location.href;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(function() { alert('链接已复制到剪贴板'); }).catch(function() { fallbackCopy(url); });
+  } else {
+    fallbackCopy(url);
+  }
+}
+function fallbackCopy(text) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); alert('链接已复制到剪贴板'); } catch (e) { alert('请手动复制链接：' + text); }
+  document.body.removeChild(ta);
+}
+
+// ===== SCROLL TOP BUTTON =====
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scrollTopBtn');
+  if (window.scrollY > 300) btn.classList.add('visible');
+  else btn.classList.remove('visible');
+});
+</script>
+</body>
+</html>
